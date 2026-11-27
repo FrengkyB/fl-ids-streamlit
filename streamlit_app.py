@@ -83,7 +83,7 @@ def line_chart(rows_by_series, rounds_total, height=360):
 
 
 # ---------------------------------------------------------------- header
-st.markdown('<p class="eyebrow">Tugas Keamanan Informasi · Frengki · NIM 22220019</p>', unsafe_allow_html=True)
+st.markdown('<p class="eyebrow">Tugas Federated Learning · Frengki · NIM 22220019</p>', unsafe_allow_html=True)
 st.title("Deteksi Malware Android Berbasis Federated Learning Menggunakan Flower")
 st.markdown(
     '<p class="subtitle">Evaluasi ketahanan strategi agregasi terhadap serangan model poisoning pada dataset KronoDroid. '
