@@ -55,6 +55,11 @@ def get_results():
     return json.loads((HERE / "results_kronodroid.json").read_text(encoding="utf-8"))
 
 
+def num(n):
+    """Format angka ribuan ala Indonesia: 77494 -> 77.494."""
+    return f"{n:,}".replace(",", ".")
+
+
 def pct(x):
     return f"{x * 100:.1f}%".replace(".", ",")
 
@@ -108,7 +113,7 @@ with st.sidebar:
     run_clicked = st.button("▶ Jalankan federated learning", type="primary", width="stretch")
     st.divider()
     st.caption(
-        f"5 cabang · {data['num_features']} fitur · {data['n_total']:,} aplikasi".replace(",", ".")
+        f"5 cabang · {data['num_features']} fitur · {num(data['n_total'])} aplikasi"
         + "\n\nSetiap klik benar-benar melatih model dengan strategi agregasi Flower."
     )
 
@@ -241,9 +246,9 @@ with tab_results:
 with tab_about:
     st.subheader("Dataset: KronoDroid")
     st.markdown(
-        f"KronoDroid (perangkat asli, 2021) berisi **{data['n_total']:,} aplikasi Android** "
-        f"({data['n_malware']:,} malware, {data['n_benign']:,} normal). Fitur yang dipakai: "
-        f"**{data['num_features']}**, yaitu jumlah pemanggilan system call, izin aplikasi, dan metadata APK.".replace(",", ".")
+        f"KronoDroid (perangkat asli, 2021) berisi **{num(data['n_total'])} aplikasi Android** "
+        f"({num(data['n_malware'])} malware, {num(data['n_benign'])} normal). Fitur yang dipakai: "
+        f"**{data['num_features']}**, yaitu jumlah pemanggilan system call, izin aplikasi, dan metadata APK."
     )
     st.markdown("Kolom yang dibuang karena membocorkan label atau hanya identitas: " + ", ".join(f"`{c}`" for c in data["dropped"]))
     st.markdown(
